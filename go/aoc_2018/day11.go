@@ -2,7 +2,6 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
 	"math"
 	"os"
 	"strconv"

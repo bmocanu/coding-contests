@@ -1,7 +1,7 @@
 package main
 
 import (
-	"coding-contests/utils"
+	"github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
 )
 

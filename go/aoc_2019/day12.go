@@ -1,7 +1,7 @@
 package main
 
 import (
-	"../utils"
+	"github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
 	"strconv"
 )

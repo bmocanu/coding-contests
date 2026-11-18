@@ -2,9 +2,10 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
 	"math"
 	"os"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 const X = 0
@@ -108,7 +109,7 @@ func countDistSum(x int, y int) int {
 
 func main_day6() {
 	var inputStr = os.Args[1]
-	err := utilities.StreamFileAsStringLines(inputStr, handleStringLineForDay6);
+	err := utilities.StreamFileAsStringLines(inputStr, handleStringLineForDay6)
 	if err != nil {
 		fmt.Println("Error reading input file: "+inputStr, err)
 	}

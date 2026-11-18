@@ -2,9 +2,10 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
 	"math"
 	"os"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 type Point struct {
@@ -103,7 +104,7 @@ func printMatrix() {
 func main() {
 	var inputStr = os.Args[1]
 	err := utilities.StreamFileAsStringLines(inputStr, streamInputForDay10)
-    if err != nil {
+	if err != nil {
 		fmt.Println("Error reading input file: "+inputStr, err)
 	}
 

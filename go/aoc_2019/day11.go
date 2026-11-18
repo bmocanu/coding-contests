@@ -1,10 +1,10 @@
 package main
 
 import (
-	"../utils"
+	"github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
 )
-import "../intcode"
+import "github.com/bmocanu/coding-contests/go/aoc_2019/intcode"
 
 func main11() {
 	var initialData = make([]int, 10000)

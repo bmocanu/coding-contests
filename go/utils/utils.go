@@ -10,11 +10,10 @@ import (
 	"strings"
 )
 
-func ReadFileToIntArray(fileName string, array []int) int {
+func ReadFileToIntArray(fileName string, array []int) (int, error) {
 	fileDesc, err := os.Open(fileName)
 	if err != nil {
-		panic(fmt.Sprintf("Cannot read file: %v", err))
-		return 0
+		return 0, err
 	}
 	defer fileDesc.Close()
 
@@ -24,50 +23,44 @@ func ReadFileToIntArray(fileName string, array []int) int {
 		_, err := fmt.Fscanf(fileDesc, "%d\n", &number)
 		if err != nil {
 			if err == io.EOF {
-				return numbersLen
+				return numbersLen, nil
 			}
 			fmt.Println(err)
-			return 0
+			return 0, err
 		}
 		array[numbersLen] = number
 		numbersLen++
 	}
 }
 
-func ReadFileToDigitsArray(fileName string) []int {
-	var fileContent = ReadFileToString(fileName)
-	var resultArray = make([]int, len(fileContent))
-	for index := 0; index < len(fileContent); index++ {
-		resultArray[index] = int(fileContent[index] - 48)
-	}
-	return resultArray
-}
-
-func ReadFileToString(fileName string) string {
+func ReadFileToString(fileName string) (string, error) {
 	var fileContent, err = ioutil.ReadFile(fileName)
 	if err != nil {
-		panic(fmt.Sprintf("Cannot read file: %v", err))
+		return "", err
 	}
-	return string(fileContent)
+	return string(fileContent), nil
 }
 
-func ReadFileToStringArray(fileName string, array []string) int {
+func ReadFileToStringArray(fileName string, array []string) (int, error) {
 	fileDesc, err := os.Open(fileName)
 	if err != nil {
-		panic(fmt.Sprintf("Cannot read file: %v", err))
+		return 0, err
 	}
 	defer fileDesc.Close()
+
 	var linesLen = 0
 	var scanner = bufio.NewScanner(fileDesc)
 	for scanner.Scan() {
 		array[linesLen] = scanner.Text()
 		linesLen++
 	}
+
 	err = scanner.Err()
 	if err != nil {
-		return 0
+		return 0, err
 	}
-	return linesLen
+
+	return linesLen, nil
 }
 
 func SplitCsvStringToIntArray(csvString string, targetArray []int) int {
@@ -81,21 +74,6 @@ func SplitCsvStringToIntArray(csvString string, targetArray []int) int {
 		}
 	}
 	return len(stringSplits)
-}
-
-func SplitCsvStringToFlexibleArray(csvString string) *FlexArray {
-	var stringSplits = strings.Split(csvString, ",")
-	var array = new(FlexArray)
-	array.Init()
-	for stringSplitsIndex := range stringSplits {
-		var parsedInt, err = strconv.ParseInt(stringSplits[stringSplitsIndex], 10, 0)
-		if err != nil {
-			fmt.Printf("Failed to parse string to int: [%s]", stringSplits[stringSplitsIndex])
-		} else {
-			array.Set(stringSplitsIndex, int(parsedInt))
-		}
-	}
-	return array
 }
 
 type stringLineHandler func(string)
@@ -136,16 +114,58 @@ func RepeatString(str string, count int) string {
 	return result
 }
 
+func CantorPairingValue(a1 int, a2 int) int {
+	return (a1+a2)*(a1+a2+1)/2 + a2
+}
+
+func GetDirDeltaByStringUDLR(command string) (int, int) {
+	var dirX = 0
+	var dirY = 0
+	switch command {
+	case "L":
+		dirX = -1
+	case "R":
+		dirX = 1
+	case "U":
+		dirY = -1
+	case "D":
+		dirY = 1
+	default:
+		fmt.Printf("Error: invalid command for delta direction [%s]", command)
+	}
+	return dirX, dirY
+}
+
+func ReadFileToDigitsArray(fileName string) []int {
+	var fileContent, _ = ReadFileToString(fileName)
+	var resultArray = make([]int, len(fileContent))
+	for index := 0; index < len(fileContent); index++ {
+		resultArray[index] = int(fileContent[index] - 48)
+	}
+	return resultArray
+}
+
+func SplitCsvStringToFlexibleArray(csvString string) *FlexArray {
+	var stringSplits = strings.Split(csvString, ",")
+	var array = new(FlexArray)
+	array.Init()
+	for stringSplitsIndex := range stringSplits {
+		var parsedInt, err = strconv.ParseInt(stringSplits[stringSplitsIndex], 10, 0)
+		if err != nil {
+			fmt.Printf("Failed to parse string to int: [%s]", stringSplits[stringSplitsIndex])
+		} else {
+			array.Set(stringSplitsIndex, int(parsedInt))
+		}
+	}
+	return array
+}
+
 func Spaces(count int) string {
 	var result = ""
 	for index := 0; index < count; index++ {
 		result += " "
 	}
 	return result
-}
-
-func CantorPairingValue(a1 int64, a2 int64) int64 {
-	return (a1+a2)*(a1+a2+1)/2 + a2
 }
 
 func InitIntMatrix2D(width int, height int, value int) [][]int {

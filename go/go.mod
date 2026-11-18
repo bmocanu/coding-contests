@@ -1,3 +1,3 @@
-module coding-contests
+module github.com/bmocanu/coding-contests/go
 
-go 1.25.1
+go 1.26.5

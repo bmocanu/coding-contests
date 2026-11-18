@@ -2,7 +2,8 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 func main_day1() {
@@ -24,7 +25,7 @@ func main_day1() {
 			_, freqFound := seenFreq[sum]
 			if freqFound {
 				fmt.Printf("Part 2: freq seen twice: %d\n", sum)
-				duplicateFreqFound = true;
+				duplicateFreqFound = true
 				break
 			} else {
 				seenFreq[sum] = true

@@ -1,8 +1,8 @@
 package main
 
 import (
-	"../intcode"
-	"../utils"
+	"github.com/bmocanu/coding-contests/go/aoc_2019/intcode"
+	"github.com/bmocanu/coding-contests/go/utils"
 )
 
 //Intcode output: 7566643

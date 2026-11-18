@@ -1,4 +1,4 @@
-package utilities
+package utils
 
 type Cell struct {
 	x     int

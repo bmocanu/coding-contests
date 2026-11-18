@@ -2,7 +2,6 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
 )
 
 func main_day2() {
@@ -13,8 +12,8 @@ func main_day2() {
 		return
 	}
 
-	var doubleApp = 0;
-	var tripleApp = 0;
+	var doubleApp = 0
+	var tripleApp = 0
 	for index := 0; index < linesLen; index++ {
 		var letterMap = make(map[byte]int)
 		var line = lines[index]
@@ -48,7 +47,7 @@ func main_day2() {
 	for index := 0; index < linesLen; index++ {
 		var currentLine = lines[index]
 		for letterIndex := 0; letterIndex < len(currentLine); letterIndex++ {
-			var currentVariant = currentLine[:letterIndex] + "_" + currentLine[letterIndex + 1:]
+			var currentVariant = currentLine[:letterIndex] + "_" + currentLine[letterIndex+1:]
 			_, variantFound := mapOfVariants[currentVariant]
 			if variantFound {
 				fmt.Println("Part 2: " + currentVariant)

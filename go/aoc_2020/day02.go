@@ -1,7 +1,7 @@
 package aoc_2020
 
 import (
-	_ "../utils"
+	_ "github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
 	_ "fmt"
 )

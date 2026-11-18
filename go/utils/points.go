@@ -188,10 +188,10 @@ func SumOfAbsCoordinatesOfPoint3D(point *Point3D) int {
 	return Abs(point.X) + Abs(point.Y) + Abs(point.Z)
 }
 
-func CantorPairingForPoint3D(point *Point3D) int64 {
+func CantorPairingForPoint3D(point *Point3D) int {
 	var positivityDelta = 30
-	var firstPairing = CantorPairingValue(int64(point.X+positivityDelta), int64(point.Y+positivityDelta))
-	return CantorPairingValue(firstPairing, int64(point.Y+positivityDelta))
+	var firstPairing = CantorPairingValue(point.X+positivityDelta, point.Y+positivityDelta)
+	return CantorPairingValue(firstPairing, point.Y+positivityDelta)
 }
 
 func ZeroThesePoints3D(points ...*Point3D) {

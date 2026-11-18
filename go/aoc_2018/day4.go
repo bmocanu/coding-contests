@@ -2,7 +2,6 @@ package aoc_2018
 
 import (
 	"fmt"
-	"github.com/bmocanu/code-tryouts/go/utilities"
 	"strconv"
 )
 
@@ -17,7 +16,7 @@ func handleStringLineForDay4(line string) {
 	// [1518-02-24 24:02] Guard #101 begins shift
 	var year, month, day, hour, minute int
 	var action, guardIdString string
-	var _, err = fmt.Sscanf(line, "[%d-%d-%d %d:%d] %s %s", &year, &month, &day, &hour, &minute, &action, &guardIdString);
+	var _, err = fmt.Sscanf(line, "[%d-%d-%d %d:%d] %s %s", &year, &month, &day, &hour, &minute, &action, &guardIdString)
 	if err != nil {
 		fmt.Println("Error parsing line: " + line)
 		return
@@ -46,7 +45,7 @@ func handleStringLineForDay4(line string) {
 }
 
 func main_day4() {
-	err := utilities.StreamFileAsStringLines("day4_input_cleaned.txt", handleStringLineForDay4);
+	err := utilities.StreamFileAsStringLines("day4_input_cleaned.txt", handleStringLineForDay4)
 	if err != nil {
 		fmt.Println("Error reading input file", err)
 	}

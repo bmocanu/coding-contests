@@ -2,7 +2,7 @@ package main
 
 //import (
 //	"fmt"
-//	"github.com/bmocanu/code-tryouts/go/utilities"
+//	"github.com/bmocanu/coding-contests/go/utilities"
 //	"strconv"
 //	"strings"
 //)
