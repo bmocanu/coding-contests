@@ -8,12 +8,14 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 )
 
-func ReadFileToIntArray(fileName string, array []int) (int, error) {
+func ReadFileToIntArray(fileName string, array []int) int {
 	fileDesc, err := os.Open(fileName)
 	if err != nil {
-		return 0, err
+		fmt.Println("Failed to load input file: ", fileName, err)
+		panic(err)
 	}
 	defer fileDesc.Close()
 
@@ -23,10 +25,9 @@ func ReadFileToIntArray(fileName string, array []int) (int, error) {
 		_, err := fmt.Fscanf(fileDesc, "%d\n", &number)
 		if err != nil {
 			if err == io.EOF {
-				return numbersLen, nil
+				return numbersLen
 			}
-			fmt.Println(err)
-			return 0, err
+			panic(err)
 		}
 		array[numbersLen] = number
 		numbersLen++
@@ -232,6 +233,11 @@ func StringToDigitsArray(s string) []int {
 		digits[index] = digit
 	}
 	return digits
+}
+
+func TimeTrack(start time.Time, name string) {
+	elapsedDuration := time.Since(start)
+	fmt.Printf("%s took %s\n", name, elapsedDuration)
 }
 
 func PackedIndex(nr1 int, nr2 int) int {

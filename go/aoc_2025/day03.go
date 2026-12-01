@@ -1,12 +1,13 @@
 package main
 
 import (
-	utilities "github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
 	"math"
 	"strconv"
 	"sync"
 	"time"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 var part2SumMutex sync.Mutex
@@ -16,7 +17,7 @@ var part2Sum int64
 func main03() {
 	defer timer("main")() // <-- The trailing () is the deferred call
 	var lines [1000]string
-	var linesCount = utilities.ReadFileToStringArray("aoc_2025/day03_input.txt", lines[0:])
+	var linesCount, _ = utilities.ReadFileToStringArray("aoc_2025/day03_input.txt", lines[0:])
 
 	var part1Sum = 0
 	for lineIndex := range linesCount {

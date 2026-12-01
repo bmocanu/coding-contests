@@ -1,8 +1,9 @@
 package main
 
 import (
-	utilities "github.com/bmocanu/coding-contests/go/utils"
 	"fmt"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 const (
@@ -14,7 +15,7 @@ const (
 func main04() {
 	defer timer("main")() // <-- The trailing () is the deferred call
 	var lines [1000]string
-	var lineCount = utilities.ReadFileToStringArray("aoc_2025/day04_input.txt", lines[0:])
+	var lineCount, _ = utilities.ReadFileToStringArray("aoc_2025/day04_input.txt", lines[0:])
 
 	var wallStruct utilities.FlexStruct
 	wallStruct.Init()
