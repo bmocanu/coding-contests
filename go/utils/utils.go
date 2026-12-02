@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"os"
 	"strconv"
 	"strings"
@@ -14,7 +13,7 @@ import (
 func ReadFileToIntArray(fileName string, array []int) int {
 	fileDesc, err := os.Open(fileName)
 	if err != nil {
-		fmt.Println("Failed to load input file: ", fileName, err)
+		fmt.Println("Failed to open input file:", fileName, err)
 		panic(err)
 	}
 	defer fileDesc.Close()
@@ -27,6 +26,7 @@ func ReadFileToIntArray(fileName string, array []int) int {
 			if err == io.EOF {
 				return numbersLen
 			}
+			fmt.Println("Failed to parse integers from input file:", fileName, err)
 			panic(err)
 		}
 		array[numbersLen] = number
@@ -34,18 +34,20 @@ func ReadFileToIntArray(fileName string, array []int) int {
 	}
 }
 
-func ReadFileToString(fileName string) (string, error) {
-	var fileContent, err = ioutil.ReadFile(fileName)
+func ReadFileToString(fileName string) string {
+	var fileContent, err = os.ReadFile(fileName)
 	if err != nil {
-		return "", err
+		fmt.Println("Failed to read input file:", fileName, err)
+		panic(err)
 	}
-	return string(fileContent), nil
+	return string(fileContent)
 }
 
-func ReadFileToStringArray(fileName string, array []string) (int, error) {
+func ReadFileToStringArray(fileName string, array []string) int {
 	fileDesc, err := os.Open(fileName)
 	if err != nil {
-		return 0, err
+		fmt.Println("Failed to open input file:", fileName, err)
+		panic(err)
 	}
 	defer fileDesc.Close()
 
@@ -58,10 +60,11 @@ func ReadFileToStringArray(fileName string, array []string) (int, error) {
 
 	err = scanner.Err()
 	if err != nil {
-		return 0, err
+		fmt.Println("Failed to read lines from input file:", fileName, err)
+		panic(err)
 	}
 
-	return linesLen, nil
+	return linesLen
 }
 
 func SplitCsvStringToIntArray(csvString string, targetArray []int) int {
@@ -138,7 +141,7 @@ func GetDirDeltaByStringUDLR(command string) (int, int) {
 }
 
 func ReadFileToDigitsArray(fileName string) []int {
-	var fileContent, _ = ReadFileToString(fileName)
+	var fileContent = ReadFileToString(fileName)
 	var resultArray = make([]int, len(fileContent))
 	for index := 0; index < len(fileContent); index++ {
 		resultArray[index] = int(fileContent[index] - 48)
@@ -190,10 +193,9 @@ func PrintArray(array []int, padding int) {
 	fmt.Println("-----------------------------------------")
 }
 
-/*
-CharMapping = a CSV of key-Value items, to define the mapping when printing the content
-"0, ,1,#" will result in all zeroes being printed as spaces, and all ones being printed as #
-*/
+// PrintMatrix prints the given matrix with a custom character mapping for the values.
+// CharMapping = a CSV of key-Value items, to define the mapping when printing the content
+// "0, ,1,#" will result in all zeroes being printed as spaces, and all ones being printed as #
 func PrintMatrix(matrix [][]int, charMapping string) {
 	fmt.Println("-----------------------------------------")
 	var charMap = make(map[int]string)

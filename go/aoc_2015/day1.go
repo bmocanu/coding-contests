@@ -8,7 +8,7 @@ import (
 
 func main2() {
 	var lines [1000]string
-	var _, _ = utilities.ReadFileToStringArray("aoc_2015/day1_input.txt", lines[0:])
+	utilities.ReadFileToStringArray("aoc_2015/day1_input.txt", lines[0:])
 	var floor = 0
 	var basementPosition = 0
 	for index, chr := range lines[0] {

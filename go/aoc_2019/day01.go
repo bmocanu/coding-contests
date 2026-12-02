@@ -8,7 +8,7 @@ import (
 
 func main() {
 	var numbers [1000]int
-	var numbersLen, _ = utils.ReadFileToIntArray("advent-of-code/go/aoc_2019/day01_input.txt", numbers[0:])
+	var numbersLen = utils.ReadFileToIntArray("advent-of-code/go/aoc_2019/day01_input.txt", numbers[0:])
 
 	var sum = 0
 	for index := 0; index < numbersLen; index++ {

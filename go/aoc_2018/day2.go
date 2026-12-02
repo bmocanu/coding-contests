@@ -2,15 +2,13 @@ package aoc_2018
 
 import (
 	"fmt"
+
+	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
 func main_day2() {
 	var lines [300]string
-	var linesLen, err = utilities.ReadFileToStringArray("day2_input.txt", lines[0:])
-	if err != nil {
-		panic(fmt.Sprintf("Cannot read file: %v", err))
-		return
-	}
+	var linesLen = utilities.ReadFileToStringArray("day2_input.txt", lines[0:])
 
 	var doubleApp = 0
 	var tripleApp = 0

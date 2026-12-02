@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"math"
 	"strconv"
 	"strings"
@@ -12,10 +11,7 @@ import (
 
 func main() {
 	var lines = make([]string, 1000)
-	var _, err = utilities.ReadFileToStringArray("aoc_2015/day2_input.txt", lines[0:])
-	if err != nil {
-		log.Fatal("Failed to load input file", err)
-	}
+	utilities.ReadFileToStringArray("aoc_2015/day2_input.txt", lines[0:])
 
 	var totalPaper = 0
 	var totalRibbon = 0
