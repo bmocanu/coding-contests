@@ -9,6 +9,7 @@ import (
 
 type FlexStruct struct {
 	pointMap              map[int]*Point
+	pointArray            []*Point
 	pointCount            int
 	width                 int
 	height                int
@@ -20,6 +21,7 @@ type FlexStruct struct {
 
 func (matrix *FlexStruct) Init() *FlexStruct {
 	matrix.pointMap = make(map[int]*Point)
+	matrix.pointArray = make([]*Point, 0)
 	matrix.positiveDelta = 10000
 	matrix.width = 0
 	matrix.height = 0
@@ -54,6 +56,7 @@ func (matrix *FlexStruct) SetInt(x int, y int, value int) *Point {
 		targetPoint = new(Point)
 		matrix.pointCount++
 		matrix.pointMap[matrix.uniqueCoordinatesHash(x, y)] = targetPoint
+		matrix.pointArray = append(matrix.pointArray, targetPoint)
 		if x >= matrix.width {
 			matrix.width = x + 1
 		}
@@ -132,8 +135,8 @@ func (matrix *FlexStruct) AtLeastOnePointMarked() bool {
 	return matrix.atLeastOnePointMarked
 }
 
-func (matrix *FlexStruct) AllPoints() map[int]*Point {
-	return matrix.pointMap
+func (matrix *FlexStruct) AllPoints() []*Point {
+	return matrix.pointArray
 }
 
 func (matrix *FlexStruct) AllPointsMarked() map[int]*Point {
@@ -146,14 +149,14 @@ func (matrix *FlexStruct) AllPointsMarked() map[int]*Point {
 	return resultMap
 }
 
-func (matrix *FlexStruct) AllPointsByType(theType int) map[int]*Point {
-	var resultMap = make(map[int]*Point)
-	for index, point := range matrix.pointMap {
+func (matrix *FlexStruct) AllPointsByType(theType int) []*Point {
+	var resultArray = make([]*Point, 0)
+	for _, point := range matrix.pointArray {
 		if point.Type == theType {
-			resultMap[index] = point
+			resultArray = append(resultArray, point)
 		}
 	}
-	return resultMap
+	return resultArray
 }
 
 func (matrix *FlexStruct) AllPointsByName(name string) map[int]*Point {
