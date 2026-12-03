@@ -75,7 +75,7 @@ func (matrix *FlexStruct) SetChar(x int, y int, value string) {
 }
 
 func (matrix *FlexStruct) SetTypeForAllPointsMarked(newType int) {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Marked {
 			point.Type = newType
 		}
@@ -139,14 +139,14 @@ func (matrix *FlexStruct) AllPoints() []*Point {
 	return matrix.pointArray
 }
 
-func (matrix *FlexStruct) AllPointsMarked() map[int]*Point {
-	var resultMap = make(map[int]*Point)
-	for index, point := range matrix.pointMap {
+func (matrix *FlexStruct) AllPointsMarked() []*Point {
+	var resultArray = make([]*Point, 0)
+	for _, point := range matrix.pointArray {
 		if point.Marked {
-			resultMap[index] = point
+			resultArray = append(resultArray, point)
 		}
 	}
-	return resultMap
+	return resultArray
 }
 
 func (matrix *FlexStruct) AllPointsByType(theType int) []*Point {
@@ -159,29 +159,29 @@ func (matrix *FlexStruct) AllPointsByType(theType int) []*Point {
 	return resultArray
 }
 
-func (matrix *FlexStruct) AllPointsByName(name string) map[int]*Point {
-	var resultMap = make(map[int]*Point)
-	for index, point := range matrix.pointMap {
+func (matrix *FlexStruct) AllPointsByName(name string) []*Point {
+	var resultArray = make([]*Point, 0)
+	for _, point := range matrix.pointArray {
 		if point.Name == name {
-			resultMap[index] = point
+			resultArray = append(resultArray, point)
 		}
 	}
-	return resultMap
+	return resultArray
 }
 
-func (matrix *FlexStruct) AllPointsOnLine(y int) map[int]*Point {
-	var resultMap = make(map[int]*Point)
-	for index, point := range matrix.pointMap {
+func (matrix *FlexStruct) AllPointsOnLine(y int) []*Point {
+	var resultArray = make([]*Point, 0)
+	for _, point := range matrix.pointArray {
 		if point.Y == y {
-			resultMap[index] = point
+			resultArray = append(resultArray, point)
 		}
 	}
-	return resultMap
+	return resultArray
 }
 
 func (matrix *FlexStruct) SumValuesOnLine(y int) int {
 	var resultSum = 0
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Y == y {
 			resultSum += point.Value
 		}
@@ -196,7 +196,7 @@ func (matrix *FlexStruct) SumValuesOnBottomLine() int {
 func (matrix *FlexStruct) GetPointWithMaxValue() *Point {
 	var maxValue = math.MinInt32
 	var maxPoint *Point = nil
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Value > maxValue {
 			maxValue = point.Value
 			maxPoint = point
@@ -206,7 +206,7 @@ func (matrix *FlexStruct) GetPointWithMaxValue() *Point {
 }
 
 func (matrix *FlexStruct) GetFirstPointByType(theType int) *Point {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Type == theType {
 			return point
 		}
@@ -215,7 +215,7 @@ func (matrix *FlexStruct) GetFirstPointByType(theType int) *Point {
 }
 
 func (matrix *FlexStruct) GetFirstPointByTypeAndName(theType int, name string) *Point {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Type == theType && point.Name == name {
 			return point
 		}
@@ -224,22 +224,20 @@ func (matrix *FlexStruct) GetFirstPointByTypeAndName(theType int, name string) *
 }
 
 func (matrix *FlexStruct) SetAllPointValues(value int) {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		point.Value = value
 	}
 }
 
 func (matrix *FlexStruct) SetAllPointsMarked(newMarked bool) {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		point.Marked = newMarked
 	}
-	if !newMarked {
-		matrix.atLeastOnePointMarked = false
-	}
+	matrix.atLeastOnePointMarked = newMarked
 }
 
 func (matrix *FlexStruct) UnmarkAllPoints() {
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		point.Marked = false
 	}
 	matrix.atLeastOnePointMarked = false
@@ -252,7 +250,7 @@ func (matrix *FlexStruct) HasPoint(x int, y int) bool {
 
 func (matrix *FlexStruct) CountPointsOfType(theType int) int {
 	var count = 0
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Type == theType {
 			count++
 		}
@@ -271,11 +269,14 @@ func (matrix *FlexStruct) AddMissingPoints() {
 func (matrix *FlexStruct) DeepClone() *FlexStruct {
 	var newMatrix = new(FlexStruct)
 	newMatrix.pointMap = make(map[int]*Point)
+	newMatrix.pointArray = make([]*Point, 0)
 	newMatrix.pointCount = matrix.pointCount
 	newMatrix.width = matrix.width
 	newMatrix.height = matrix.height
 	newMatrix.positiveDelta = matrix.positiveDelta
-	for key, value := range matrix.pointMap {
+	newMatrix.atLeastOnePointMarked = matrix.atLeastOnePointMarked
+	for _, value := range matrix.pointArray {
+		var pointKey = matrix.uniqueCoordinatesHash(value.X, value.Y)
 		var newPoint = new(Point)
 		newPoint.X = value.X
 		newPoint.Y = value.Y
@@ -287,9 +288,10 @@ func (matrix *FlexStruct) DeepClone() *FlexStruct {
 		newPoint.Type = value.Type
 		newPoint.Location = value.Location
 		newPoint.Name = value.Name
-		newMatrix.pointMap[key] = newPoint
+		newMatrix.pointMap[pointKey] = newPoint
+		newMatrix.pointArray = append(newMatrix.pointArray, newPoint)
 	}
-	for _, point := range matrix.pointMap {
+	for _, point := range matrix.pointArray {
 		if point.Link != nil {
 			var newPoint = newMatrix.Point(point.X, point.Y)
 			var newLink = newMatrix.Point(point.Link.X, point.Link.Y)
@@ -305,7 +307,7 @@ func (matrix *FlexStruct) Print() {
 	for y := 0; y < matrix.Height(); y++ {
 		fmt.Print("|")
 		for x := 0; x < matrix.Width(); x++ {
-			point = matrix.Point(x, y)
+			point = matrix.PointOrNil(x, y)
 			if point != nil {
 				if point.Marked {
 					fmt.Printf("%2s ", "#")

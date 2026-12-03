@@ -19,7 +19,6 @@ func main() {
 	var flex = utilities.FlexStruct{}
 	flex.Init()
 	flex.Parse(fileLines[0:fileLineCount], fmt.Sprintf("#,%d,.,%d", typeTree, typeSoil))
-	flex.PrintByType("0,.,1,#", 0)
 
 	fmt.Println("Part 1: ", countSquares(&flex, false))
 	fmt.Println("Part 2: ", countSquares(&flex, true))
