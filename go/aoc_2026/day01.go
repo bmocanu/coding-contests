@@ -12,7 +12,7 @@ import (
 func main1() {
 	defer utilities.TimeTrack(time.Now(), "main")
 	var inputLines = make([]int, 2010)
-	var inputSize = utilities.ReadFileToIntArray("aoc_2026/day1_input.txt", inputLines[0:]) //os.Args[1])
+	var inputSize = utilities.ReadFileToIntArray("aoc_2026/day01_input.txt", inputLines[0:]) //os.Args[1])
 	var idMap = make(map[int]int)
 	for index := range inputSize {
 		var currentNr = inputLines[index]

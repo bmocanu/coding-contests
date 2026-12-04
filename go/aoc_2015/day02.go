@@ -9,7 +9,7 @@ import (
 	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
-func main() {
+func main2() {
 	var lines = make([]string, 1000)
 	utilities.ReadFileToStringArray("aoc_2015/day2_input.txt", lines[0:])
 

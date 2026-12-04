@@ -12,10 +12,10 @@ const (
 	typeTree = 1
 )
 
-func main() {
+func main3() {
 	defer utilities.TimeTrack(time.Now(), "Main")
 	var fileLines = make([]string, 200)
-	var fileLineCount = utilities.ReadFileToStringArray("aoc_2026/day3_input.txt", fileLines[0:])
+	var fileLineCount = utilities.ReadFileToStringArray("aoc_2026/day03_input.txt", fileLines[0:])
 	var flex = utilities.FlexStruct{}
 	flex.Init()
 	flex.Parse(fileLines[0:fileLineCount], fmt.Sprintf("#,%d,.,%d", typeTree, typeSoil))

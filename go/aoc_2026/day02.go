@@ -15,7 +15,7 @@ type TravelOption struct {
 
 func main2() {
 	defer utilities.TimeTrack(time.Now(), "day2")
-	var input = utilities.ReadFileToString("aoc_2026/day2_input.txt")
+	var input = utilities.ReadFileToString("aoc_2026/day02_input.txt")
 	var waitGroup sync.WaitGroup
 	waitGroup.Add(2)
 	go doPart1(input, &waitGroup)

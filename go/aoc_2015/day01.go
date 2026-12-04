@@ -6,7 +6,7 @@ import (
 	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
-func main2() {
+func main1() {
 	var lines [1000]string
 	utilities.ReadFileToStringArray("aoc_2015/day1_input.txt", lines[0:])
 	var floor = 0
