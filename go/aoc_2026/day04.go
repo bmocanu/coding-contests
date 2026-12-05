@@ -7,7 +7,7 @@ import (
 	utilities "github.com/bmocanu/coding-contests/go/utils"
 )
 
-func main() {
+func main4() {
 	defer utilities.TimeTrack(time.Now(), "day04")
 	var inputLines = make([]string, 4000)
 	var inputLinesCount = utilities.ReadFileToStringArray("aoc_2026/day04_input.txt", inputLines[0:])
